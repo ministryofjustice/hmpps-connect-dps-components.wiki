@@ -2,7 +2,11 @@
 
 The jump from 2.x to 3.x is for the most part a change in internal structure to bring it more in line with other HMPPS Typescript libraries, it does however contain breaking changes to make the libraries usage clearer as well as bringing it more in line.
 
-## What's changed
+**Example migration**
+
+https://github.com/ministryofjustice/hmpps-prisoner-profile/pull/1173
+
+# What's changed
 
 * We export as a module thats packaged via rollup
 * Dependent libraries have been updated
@@ -10,5 +14,17 @@ The jump from 2.x to 3.x is for the most part a change in internal structure to 
   * As a result, middleware no longer requires certain environment variables to be defined but now requires valid API Configs to be passed in
   * Middleware setup now also requires authentication clients from the [`@ministryofjustice/hmpps-auth-clients`](https://www.npmjs.com/package/@ministryofjustice/hmpps-auth-clients) library to be passed in
 
-## Migrating
+# Migrating
+
+## Setup
+
+### HMPPS Auth Client API Configs
+
+_It is likely you already have API configs defined as such following if you are following the typescript template and are only required to ensure you have the relevant ones defined._
+
+Depending on what middleware you wish to use you are required to have the following [API Configs](https://github.com/ministryofjustice/hmpps-typescript-lib/blob/main/packages/rest-client/src/main/types/ApiConfig.ts) passed into the middleware.
+
+* [Component API](https://github.com/ministryofjustice/hmpps-micro-frontend-components) - required for `getFrontendComponents`
+* [Prison API](https://github.com/ministryofjustice/prison-api) - required for `retrieveCaseLoadData` 
+* [Allocations API](https://github.com/ministryofjustice/keyworker-api) - Required for `retrieveAllocationJobResponsibilities`
 
