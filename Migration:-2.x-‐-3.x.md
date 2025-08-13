@@ -16,9 +16,15 @@ https://github.com/ministryofjustice/hmpps-prisoner-profile/pull/1173
 
 # Migrating
 
-## Setup
+## Pre-requisite requirement changes
 
-### HMPPS Auth Client API Configs
+### Additional dependencies
+
+It is recommended that you add both of the following as dependencies as types/classes from each are required:
+* [`@ministryofjustice/hmpps-auth-clients`](https://www.npmjs.com/package/@ministryofjustice/hmpps-auth-clients) 
+* [`@ministryofjustice/hmpps-rest-client`](https://www.npmjs.com/package/@ministryofjustice/hmpps-rest-client)
+
+### API Configs
 
 _It is likely you already have API configs defined as such following if you are following the typescript template and are only required to ensure you have the relevant ones defined._
 
@@ -27,4 +33,11 @@ Depending on what middleware you wish to use you are required to have the follow
 * [Component API](https://github.com/ministryofjustice/hmpps-micro-frontend-components) - required for `getFrontendComponents`
 * [Prison API](https://github.com/ministryofjustice/prison-api) - required for `retrieveCaseLoadData` 
 * [Allocations API](https://github.com/ministryofjustice/keyworker-api) - Required for `retrieveAllocationJobResponsibilities`
+
+### Middleware changes
+
+Two major changes have happened to the middleware: 
+
+* They are imported via the module directly now
+* They now require more configuration to be explicitly passed in rather than defined elsewhere and implicitly used
 
