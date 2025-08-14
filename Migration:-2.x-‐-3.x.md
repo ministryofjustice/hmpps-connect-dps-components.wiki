@@ -41,3 +41,41 @@ Two major changes have happened to the middleware:
 * They are imported via the module directly now
 * They now require more configuration to be explicitly passed in rather than defined elsewhere and implicitly used
 
+**`getFrontendComponents`**
+
+2.x
+
+```typescript
+import dpsComponents from '@ministryofjustice/hmpps-connect-dps-components'
+
+app.get(
+  standardGetPaths,
+  dpsComponents.getPageComponents({
+    logger,
+    includeSharedData: true,
+    dpsUrl: config.serviceUrls.digitalPrison,
+  }),
+)
+```
+
+3.x
+
+```typescript
+import { getFrontendComponents } from '@ministryofjustice/hmpps-connect-dps-components'
+
+app.get(
+  standardGetPaths,
+  getFrontendComponents({
+    logger: logger,
+    authenticationClient: new AuthenticationClient(config.apis.hmppsAuth, logger, services.dataAccess.tokenStore),
+    componentApiConfig: config.apis.componentApi,
+    dpsUrl: config.serviceUrls.digitalPrison,
+    requestOptions: { includeSharedData: true },
+  }),
+)
+```
+
+* The import has changed to specifically import the middleware
+* It now requires an authentication client to be created and assed in
+* API config is no longer inferred from environment variables and instead is passed in with the `componentApiConfig` property
+* Request options are now in their own property
