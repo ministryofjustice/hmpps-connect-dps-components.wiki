@@ -34,14 +34,14 @@ Depending on what middleware you wish to use you are required to have the follow
 * [Prison API](https://github.com/ministryofjustice/prison-api) - required for `retrieveCaseLoadData` 
 * [Allocations API](https://github.com/ministryofjustice/keyworker-api) - Required for `retrieveAllocationJobResponsibilities`
 
-### Middleware changes
+## Middleware changes
 
 Two major changes have happened to the middleware: 
 
 * They are imported via the module directly now
 * They now require more configuration to be explicitly passed in rather than defined elsewhere and implicitly used
 
-**`getFrontendComponents`**
+### **`getFrontendComponents`**
 
 2.x
 
@@ -66,7 +66,7 @@ import { getFrontendComponents } from '@ministryofjustice/hmpps-connect-dps-comp
 app.get(
   standardGetPaths,
   getFrontendComponents({
-    logger: logger,
+    logger,
     authenticationClient: new AuthenticationClient(config.apis.hmppsAuth, logger, services.dataAccess.tokenStore),
     componentApiConfig: config.apis.componentApi,
     dpsUrl: config.serviceUrls.digitalPrison,
@@ -76,6 +76,63 @@ app.get(
 ```
 
 * The import has changed to specifically import the middleware
-* It now requires an authentication client to be created and assed in
+* It now requires an authentication client to be created and passed in
 * API config is no longer inferred from environment variables and instead is passed in with the `componentApiConfig` property
 * Request options are now in their own property
+
+### **`retrieveCaseLoadData`**
+
+2.x
+
+```typescript
+import dpsComponents from '@ministryofjustice/hmpps-connect-dps-components'
+
+app.use(dpsComponents.retrieveCaseLoadData({ logger }))
+```
+
+3.x
+
+```typescript
+import { retrieveCaseLoadData } from '@ministryofjustice/hmpps-connect-dps-components'
+
+app.use(
+  retrieveCaseLoadData({
+    logger,
+    authenticationClient: new AuthenticationClient(config.apis.hmppsAuth, logger, services.dataAccess.tokenStore),
+    prisonApiConfig: config.apis.prisonApi,
+  }),
+)
+```
+
+* The import has changed to specifically import the middleware
+* It now requires an authentication client to be created and passed in
+* API config is no longer inferred from environment variables and instead is passed in with the `prisonApiConfig` property
+
+
+### **`retrieveAllocationJobResponsibilities`**
+
+2.x
+
+```typescript
+import dpsComponents from '@ministryofjustice/hmpps-connect-dps-components'
+
+app.use(dpsComponents.retrieveAllocationJobResponsibilities({ logger }))
+```
+
+3.x
+
+```typescript
+import { retrieveAllocationJobResponsibilities } from '@ministryofjustice/hmpps-connect-dps-components'
+
+app.use(
+  retrieveAllocationJobResponsibilities({
+    logger,
+    authenticationClient: new AuthenticationClient(config.apis.hmppsAuth, logger, services.dataAccess.tokenStore),
+    allocationsApiConfig: config.apis.allocationsApi,
+  }),
+)
+```
+
+* The import has changed to specifically import the middleware
+* It now requires an authentication client to be created and passed in
+* API config is no longer inferred from environment variables and instead is passed in with the `allocationsApiConfig` property
