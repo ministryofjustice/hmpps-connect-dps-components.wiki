@@ -22,7 +22,9 @@ https://github.com/ministryofjustice/hmpps-prisoner-profile/pull/1173
 
 It is recommended that you add both of the following as dependencies as types/classes from each are required:
 * [`@ministryofjustice/hmpps-auth-clients`](https://www.npmjs.com/package/@ministryofjustice/hmpps-auth-clients) 
+  * ⚠️ If you have not implemented this library before, it is important to note that when API errors are now thrown from this package the error will have the status in the `error.responseStatus` as opposed to the `error.status`. This will require changes to your error handler if you do not already handle these correctly. An implemention of this change can be seen in the example migration above.
 * [`@ministryofjustice/hmpps-rest-client`](https://www.npmjs.com/package/@ministryofjustice/hmpps-rest-client)
+
 
 ### API Configs
 
